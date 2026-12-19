@@ -1,0 +1,11 @@
+{
+  "targets": {
+    "nexhub-github": {
+      "hosting": {
+        "nexora": [
+          "nexora-nexhigh"
+        ]
+      }
+    }
+  }
+}

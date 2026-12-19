@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "target": "nexora",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      ".git/**",
+      ".firebase/**",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "**/node_modules/**"
+    ]
+  }
+}
