@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0e0c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230b0e0c%22%2F%3E%3Cg%20transform%3D%22translate(2.56%202.56)%20scale(.448)%22%3E%3Cpath%20d%3D%22M32%202%2059%2017v30L32%2062%205%2047V17Z%22%20fill%3D%22%23000%22%20stroke%3D%22%2322C55E%22%20stroke-width%3D%224%22%2F%3E%3Cg%20fill%3D%22%2322C55E%22%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%2F%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%20transform%3D%22rotate(60%2032%2032)%22%2F%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%20transform%3D%22rotate(120%2032%2032)%22%2F%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%20transform%3D%22rotate(180%2032%2032)%22%2F%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%20transform%3D%22rotate(240%2032%2032)%22%2F%3E%3Cpath%20d%3D%22M32%208%2043%2015%2035%2029%2024%2022Z%22%20transform%3D%22rotate(300%2032%2032)%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224.5%22%20fill%3D%22%23000%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-  <script>try{var t=localStorage.getItem('nex-theme')||'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -45,7 +45,7 @@
       <div class="masthead-actions">
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
         </button>
         <a class="repo-link" href="https://github.com/shivang-jindal/nexora" target="_blank" rel="noopener noreferrer" aria-label="Nexora source on GitHub (opens in a new tab)">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -61,6 +61,7 @@
       <a href="#platform">Platform</a>
       <a href="#security">Security</a>
       <a href="#documentation">Documentation</a>
+      <a href="#downloads">Downloads</a>
       <a href="#status">Status</a>
       <a href="#terms">Terms</a>
     </nav>
@@ -243,9 +244,179 @@
         </ul>
       </section>
 
-      <section class="site-section" id="platform" aria-labelledby="platform-title">
+      <section class="site-section" id="directory" aria-labelledby="directory-title">
         <header class="section-head">
           <p class="section-index" aria-hidden="true">03</p>
+          <div class="section-head-copy">
+            <h2 id="directory-title">Directory</h2>
+            <p class="lede">Every product in one place, grouped by family. Each URL was checked and answered HTTP 200; where a product has no hosted site, its source repository is linked instead.</p>
+          </div>
+        </header>
+
+        <div class="docs-block">
+          <h3>Platforms</h3>
+          <ul class="cli-list">
+            <li class="cli-row">
+              <div class="cli-head"><strong>NexGPT</strong></div>
+              <p>Desktop AI workspace for a textile wholesaler: WhatsApp, inventory, projects and screenshot intelligence.</p>
+              <p class="directory-links"><a class="text-link" href="https://nexgpt.web.app" target="_blank" rel="noopener noreferrer">nexgpt.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>Digital Guardian</strong></div>
+              <p>A digital-safety desktop app that checks links and messages, verifies claims and reviews harmful content.</p>
+              <p class="directory-links"><a class="text-link" href="https://digitalguardian-nexhigh.web.app" target="_blank" rel="noopener noreferrer">digitalguardian-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>NexHigh Accounts</strong></div>
+              <p>Encrypted double-entry accounting with textile inventory and GST/VAT reporting for smaller businesses.</p>
+              <p class="directory-links"><a class="text-link" href="https://nexhigh-accounts.web.app" target="_blank" rel="noopener noreferrer">nexhigh-accounts.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>NexHigh Linux</strong></div>
+              <p>A Kali-style Linux workstation that runs in the browser, with the Nexus browser built in.</p>
+              <p class="directory-links"><a class="text-link" href="https://nexhigh-linux.web.app" target="_blank" rel="noopener noreferrer">nexhigh-linux.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>Nexus Browser</strong></div>
+              <p>A local-first privacy browser with an offline productivity suite and an app store.</p>
+              <p class="directory-links"><a class="text-link" href="https://nexusbrowser-nexhigh.web.app" target="_blank" rel="noopener noreferrer">nexusbrowser-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>SysPilot</strong></div>
+              <p>A cross-platform system management suite for inspecting and maintaining Windows, macOS and Linux.</p>
+              <p class="directory-links"><a class="text-link" href="https://syspilot-nexhigh.web.app" target="_blank" rel="noopener noreferrer">syspilot-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>Nex Connect</strong></div>
+              <p>A device workbench for connecting and managing the machines you own.</p>
+              <p class="directory-links"><a class="text-link" href="https://github.com/shivang-jindal/nex-connect" target="_blank" rel="noopener noreferrer">No hosted site - source on GitHub</a></p>
+            </li>
+          </ul>
+        </div>
+        <div class="docs-block">
+          <h3>SaaS</h3>
+          <ul class="cli-list">
+            <li class="cli-row">
+              <div class="cli-head"><strong>BioSphere</strong></div>
+              <p>A deterministic living-planet simulator for conservation research.</p>
+              <p class="directory-links"><a class="text-link" href="https://biosphere-nex.web.app" target="_blank" rel="noopener noreferrer">App: biosphere-nex.web.app</a><a class="text-link" href="https://biosphere-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: biosphere-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>Chronos</strong></div>
+              <p>Earth observation workbench for satellite scenes and reproducible change briefs.</p>
+              <p class="directory-links"><a class="text-link" href="https://chronos-nex.web.app" target="_blank" rel="noopener noreferrer">App: chronos-nex.web.app</a><a class="text-link" href="https://chronos-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: chronos-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>CollectFlow</strong></div>
+              <p>Invoicing and payment collection for small businesses.</p>
+              <p class="directory-links"><a class="text-link" href="https://collectflow-nex.web.app" target="_blank" rel="noopener noreferrer">App: collectflow-nex.web.app</a><a class="text-link" href="https://collectflow-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: collectflow-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>CyberScape</strong></div>
+              <p>Network resilience workbench built on real RIPE RIS route data.</p>
+              <p class="directory-links"><a class="text-link" href="https://cyberscape-nex.web.app" target="_blank" rel="noopener noreferrer">App: cyberscape-nex.web.app</a><a class="text-link" href="https://cyberscape-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: cyberscape-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>NeuralCartographer</strong></div>
+              <p>Seeded procedural world generation for games, stories and design.</p>
+              <p class="directory-links"><a class="text-link" href="https://neuralcartographer-nex.web.app" target="_blank" rel="noopener noreferrer">App: neuralcartographer-nex.web.app</a><a class="text-link" href="https://neuralcartographer-login-app.web.app" target="_blank" rel="noopener noreferrer">Sign in: neuralcartographer-login-app.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>QuantumNexus</strong></div>
+              <p>Post-quantum cryptography migration inventory and readiness workbench.</p>
+              <p class="directory-links"><a class="text-link" href="https://quantumnexus-nex.web.app" target="_blank" rel="noopener noreferrer">App: quantumnexus-nex.web.app</a><a class="text-link" href="https://quantumnexus-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: quantumnexus-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>RenewRadar</strong></div>
+              <p>Subscription and renewal tracking with risk scores and spend insights.</p>
+              <p class="directory-links"><a class="text-link" href="https://renewradar-nex.web.app" target="_blank" rel="noopener noreferrer">App: renewradar-nex.web.app</a><a class="text-link" href="https://renewradar-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: renewradar-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>ShipCheck</strong></div>
+              <p>Carrier-agnostic shipment tracking and exception management.</p>
+              <p class="directory-links"><a class="text-link" href="https://shipcheck-nex.web.app" target="_blank" rel="noopener noreferrer">App: shipcheck-nex.web.app</a><a class="text-link" href="https://shipcheck-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: shipcheck-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>SiteSentinel</strong></div>
+              <p>Uptime, endpoint, SSL and status-page monitoring for small teams.</p>
+              <p class="directory-links"><a class="text-link" href="https://sitesentinel-nex.web.app" target="_blank" rel="noopener noreferrer">App: sitesentinel-nex.web.app</a><a class="text-link" href="https://sitesentinel-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: sitesentinel-login-nexhigh.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>SyncFix</strong></div>
+              <p>Monitored data synchronization and repair for small teams.</p>
+              <p class="directory-links"><a class="text-link" href="https://syncfix-nex.web.app" target="_blank" rel="noopener noreferrer">App: syncfix-nex.web.app</a><a class="text-link" href="https://syncfix-login-nexhigh.web.app" target="_blank" rel="noopener noreferrer">Sign in: syncfix-login-nexhigh.web.app</a></p>
+            </li>
+          </ul>
+        </div>
+        <div class="docs-block">
+          <h3>Developer tools</h3>
+          <p class="docs-note">The New Projects command-line tools. Their GitHub repositories are linked; most have no hosted site yet.</p>
+          <ul class="directory-grid">
+          <li><a href="https://github.com/shivang-jindal/agenttrace" target="_blank" rel="noopener noreferrer">agenttrace</a><span>Flight recorder for AI coding agents - local, replayable, no cloud.</span></li>
+          <li><a href="https://github.com/shivang-jindal/apiforge" target="_blank" rel="noopener noreferrer">apiforge</a><span>Mock REST API server driven by a JSON spec.</span></li>
+          <li><a href="https://github.com/shivang-jindal/archiveit" target="_blank" rel="noopener noreferrer">archiveit</a><span>Create, list, extract and verify zip and tar.gz archives.</span></li>
+          <li><a href="https://github.com/shivang-jindal/budgetflow" target="_blank" rel="noopener noreferrer">budgetflow</a><span>Envelope budgeting in the terminal, with no bank sync or accounts.</span></li>
+          <li><a href="https://github.com/shivang-jindal/certcheck" target="_blank" rel="noopener noreferrer">certcheck</a><span>Explain TLS certificate failures: validity, hostname, chain, protocol and cipher.</span></li>
+          <li><a href="https://github.com/shivang-jindal/changelogsmith" target="_blank" rel="noopener noreferrer">changelogsmith</a><span>Keep a Changelog entries generated from Conventional Commits.</span></li>
+          <li><a href="https://github.com/shivang-jindal/cronwatch" target="_blank" rel="noopener noreferrer">cronwatch</a><span>Self-hosted cron heartbeat monitor that alerts when a job stops.</span></li>
+          <li><a href="https://github.com/shivang-jindal/csvclean" target="_blank" rel="noopener noreferrer">csvclean</a><span>Parse, tidy, dedupe, validate and reshape CSV files.</span></li>
+          <li><a href="https://github.com/shivang-jindal/dbtool" target="_blank" rel="noopener noreferrer">dbtool</a><span>Schema DSL to PostgreSQL, SQLite and MySQL DDL, plus an ER diagram.</span></li>
+          <li><a href="https://github.com/shivang-jindal/diagramgen" target="_blank" rel="noopener noreferrer">diagramgen</a><span>Text diagrams to standalone SVG - flowcharts, sequence and class.</span></li>
+          <li><a href="https://github.com/shivang-jindal/difftool" target="_blank" rel="noopener noreferrer">difftool</a><span>Line, word and directory diffs from the terminal.</span></li>
+          <li><a href="https://github.com/shivang-jindal/diskfull" target="_blank" rel="noopener noreferrer">diskfull</a><span>Find what fills a disk by file, folder and extension, with safe cleanup suggestions.</span></li>
+          <li><a href="https://github.com/shivang-jindal/dupefinder" target="_blank" rel="noopener noreferrer">dupefinder</a><span>Duplicate file finder using size grouping and SHA-256.</span></li>
+          <li><a href="https://github.com/shivang-jindal/envdiff" target="_blank" rel="noopener noreferrer">envdiff</a><span>Diff, validate and mask .env files.</span></li>
+          <li><a href="https://github.com/shivang-jindal/epub2md" target="_blank" rel="noopener noreferrer">epub2md</a><span>Convert EPUB ebooks to Markdown.</span></li>
+          <li><a href="https://github.com/shivang-jindal/faviconforge" target="_blank" rel="noopener noreferrer">faviconforge</a><span>Generate a complete favicon kit from one SVG or PNG.</span></li>
+          <li><a href="https://github.com/shivang-jindal/formforge" target="_blank" rel="noopener noreferrer">formforge</a><span>Build standalone, accessible HTML forms from JSON.</span></li>
+          <li><a href="https://github.com/shivang-jindal/gitunstuck" target="_blank" rel="noopener noreferrer">gitunstuck</a><span>Explain why git refuses and print the exact way out.</span></li>
+          <li><a href="https://github.com/shivang-jindal/habitloop" target="_blank" rel="noopener noreferrer">habitloop</a><span>Local-first habit tracking in the terminal.</span></li>
+          <li><a href="https://github.com/shivang-jindal/jsonfix" target="_blank" rel="noopener noreferrer">jsonfix</a><span>Repair broken JSON and report every change by line.</span></li>
+          <li><a href="https://github.com/shivang-jindal/jsonpeek" target="_blank" rel="noopener noreferrer">jsonpeek</a><span>Query, explore and summarize JSON and JSONL.</span></li>
+          <li><a href="https://github.com/shivang-jindal/loglens" target="_blank" rel="noopener noreferrer">loglens</a><span>Filter, summarize and inspect logs in JSONL, Apache, syslog or plain text.</span></li>
+          <li><a href="https://github.com/shivang-jindal/mailpreview" target="_blank" rel="noopener noreferrer">mailpreview</a><span>Check and preview email templates: CSS, alt text, links, dark mode and plain-text fallback.</span></li>
+          <li><a href="https://github.com/shivang-jindal/mcpshield" target="_blank" rel="noopener noreferrer">mcpshield</a><span>Static supply-chain and credential audit for MCP server configs.</span></li>
+          <li><a href="https://github.com/shivang-jindal/mdnotes" target="_blank" rel="noopener noreferrer">mdnotes</a><span>Markdown note capture in plain files from the terminal.</span></li>
+          <li><a href="https://github.com/shivang-jindal/palette" target="_blank" rel="noopener noreferrer">palette</a><span>Color palettes with WCAG contrast checks and CSS, JSON or Tailwind exports.</span></li>
+          <li><a href="https://github.com/shivang-jindal/pathdebug" target="_blank" rel="noopener noreferrer">pathdebug</a><span>Explain PATH problems and which executable actually wins.</span></li>
+          <li><a href="https://github.com/shivang-jindal/pdfmerge" target="_blank" rel="noopener noreferrer">pdfmerge</a><span>Inspect, merge and split PDFs with a hand-written parser.</span></li>
+          <li><a href="https://github.com/shivang-jindal/pomodoro" target="_blank" rel="noopener noreferrer">pomodoro</a><span>A terminal pomodoro timer with stats.</span></li>
+          <li><a href="https://github.com/shivang-jindal/portkill" target="_blank" rel="noopener noreferrer">portkill</a><span>Find the process listening on a port and kill it.</span></li>
+          <li><a href="https://github.com/shivang-jindal/processzombie" target="_blank" rel="noopener noreferrer">processzombie</a><span>Find leftover processes, zombies and dev servers still holding ports.</span></li>
+          <li><a href="https://github.com/shivang-jindal/qrgen" target="_blank" rel="noopener noreferrer">qrgen</a><span>QR Code generator with SVG, ASCII, PNG and JSON matrix output.</span></li>
+          <li><a href="https://github.com/shivang-jindal/resumeforge" target="_blank" rel="noopener noreferrer">resumeforge</a><span>ATS-friendly resumes from plain text: HTML, Markdown and normalized JSON out.</span></li>
+          <li><a href="https://github.com/shivang-jindal/secretsweep" target="_blank" rel="noopener noreferrer">secretsweep</a><span>Secret scanner for files and git diffs: cloud keys, tokens, private keys and high-entropy strings.</span></li>
+          <li><a href="https://github.com/shivang-jindal/slidesmith" target="_blank" rel="noopener noreferrer">slidesmith</a><span>Markdown to a single self-contained HTML slide deck.</span></li>
+          <li><a href="https://github.com/shivang-jindal/slopcheck" target="_blank" rel="noopener noreferrer">slopcheck</a><span>Lint AI-generated slop: stubs, swallowed errors and leftover debug code.</span></li>
+          <li><a href="https://github.com/shivang-jindal/sqlfmt" target="_blank" rel="noopener noreferrer">sqlfmt</a><span>SQL formatter with a hand-written tokenizer and clause-per-line output.</span></li>
+          <li><a href="https://github.com/shivang-jindal/subedit" target="_blank" rel="noopener noreferrer">subedit</a><span>Convert, shift, scale, clean and check SRT, WebVTT and ASS subtitles.</span></li>
+          <li><a href="https://github.com/shivang-jindal/testdata" target="_blank" rel="noopener noreferrer">testdata</a><span>Deterministic fake data from a JSON schema to JSON, CSV or SQL.</span></li>
+          <li><a href="https://github.com/shivang-jindal/timetrack" target="_blank" rel="noopener noreferrer">timetrack</a><span>Local-first time tracking in the terminal.</span></li>
+          <li><a href="https://github.com/shivang-jindal/timetravel" target="_blank" rel="noopener noreferrer">timetravel</a><span>Your git history as one self-contained interactive HTML documentary.</span></li>
+          <li><a href="https://github.com/shivang-jindal/utf8doctor" target="_blank" rel="noopener noreferrer">utf8doctor</a><span>Diagnose and repair garbled text: encoding, mojibake and invalid UTF-8.</span></li>
+          <li><a href="https://github.com/shivang-jindal/yamlfix" target="_blank" rel="noopener noreferrer">yamlfix</a><span>Repair YAML indentation: tabs, inconsistent indents, trailing spaces and duplicate keys.</span></li>
+          </ul>
+        </div>
+        <div class="docs-block">
+          <h3>Labs</h3>
+          <ul class="cli-list">
+            <li class="cli-row">
+              <div class="cli-head"><strong>Diamond Fundamentals Association</strong></div>
+              <p>News and resources from the Diamond Fundamentals Association.</p>
+              <p class="directory-links"><a class="text-link" href="https://diamondfundamental-asso.web.app" target="_blank" rel="noopener noreferrer">diamondfundamental-asso.web.app</a></p>
+            </li>
+            <li class="cli-row">
+              <div class="cli-head"><strong>BWOS</strong></div>
+              <p>Blocksi Warriors OS - an approval-led workspace for collaboration, live chat, private rooms and community support.</p>
+              <p class="directory-links"><a class="text-link" href="https://proxyforblocksi4.web.app" target="_blank" rel="noopener noreferrer">proxyforblocksi4.web.app</a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="site-section" id="platform" aria-labelledby="platform-title">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">04</p>
           <div class="section-head-copy">
             <h2 id="platform-title">Platform</h2>
             <p class="lede">The architecture is deliberately small: local data, explicit approvals, a record you can audit, and limits stated before they are hit.</p>
@@ -303,7 +474,7 @@
 
       <section class="site-section" id="security" aria-labelledby="security-title">
         <header class="section-head">
-          <p class="section-index" aria-hidden="true">04</p>
+          <p class="section-index" aria-hidden="true">05</p>
           <div class="section-head-copy">
             <h2 id="security-title">Security</h2>
             <p class="lede">How to report a problem, what happens to your credentials, and where our claims stop.</p>
@@ -350,7 +521,7 @@
 
       <section class="site-section" id="documentation" aria-labelledby="docs-title">
         <header class="section-head">
-          <p class="section-index" aria-hidden="true">05</p>
+          <p class="section-index" aria-hidden="true">06</p>
           <div class="section-head-copy">
             <h2 id="docs-title">Documentation</h2>
             <p class="lede">The <code>@nexhigh</code> CLI tools are open source and are not on npm yet. The commands below are the intended interface - they will fail with a 404 until the packages are published.</p>
@@ -407,11 +578,102 @@
           <pre class="doc-block"><code>firebase deploy --only hosting:nexora -P nexhub-github</code></pre>
           <p class="docs-note">Google sign-in requires <code>nexora-nexhigh.web.app</code> in the Firebase project's authorized domains. That list is console-only under Authentication &rsaquo; Settings &rsaquo; Authorized domains and cannot be set from the CLI.</p>
         </div>
+
+        <div class="docs-block" id="docs-security">
+          <h3>Security and data</h3>
+          <p class="docs-note"><strong>In transit.</strong> This site is served over HTTPS only. Firebase Hosting terminates TLS, and every response carries a Strict-Transport-Security header, so traffic between your browser and the site is encrypted with TLS. The Content-Security-Policy, HSTS, nosniff, referrer and permissions headers are defined in <code>firebase.json</code> and apply to every file.</p>
+          <p class="docs-note"><strong>At rest.</strong> Feedback and inquiries sent from this page are stored in Cloud Firestore. Firestore encrypts data at rest by default with Google-managed keys, on top of TLS in transit. That is encryption by the storage provider, not end-to-end encryption: the operator of this Firebase project can read stored entries. Nothing sensitive is kept in the browser - the only local storage this site uses is the light/dark theme choice.</p>
+          <p class="docs-note"><strong>The Firebase config is not a secret.</strong> The web configuration in <code>app.js</code>, including the API key, is public by design and ships to every browser. Access to the data is controlled by Firestore security rules and by API-key restrictions in the Google Cloud console, not by hiding that config.</p>
+        </div>
+      </section>
+
+      <section class="site-section" id="downloads" aria-labelledby="downloads-title">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">07</p>
+          <div class="section-head-copy">
+            <h2 id="downloads-title">Downloads &amp; updates</h2>
+            <p class="lede">Verified links for Nexora: the source repository, release notes and the steps to run this site yourself.</p>
+          </div>
+        </header>
+
+        <div class="docs-block">
+          <h3>Downloads</h3>
+          <ul class="repo-grid">
+            <li><a href="https://github.com/shivang-jindal/nexora" target="_blank" rel="noopener noreferrer">nexora <span>this site</span></a></li>
+          </ul>
+          <p class="docs-note">No GitHub releases have been published yet. Run the site from source (ES modules need an HTTP server, not <code>file://</code>):</p>
+          <pre class="doc-block"><code>git clone https://github.com/shivang-jindal/nexora.git
+cd nexora
+npx http-server . -p 4173</code></pre>
+        </div>
+
+        <div class="docs-block">
+          <h3>Updates</h3>
+          <p class="docs-note">Version history lives on the <a class="text-link" href="https://github.com/shivang-jindal/nexora/releases" target="_blank" rel="noopener noreferrer">releases page</a>. No releases have been published yet, so there is nothing to list - repository commits are the changelog for now.</p>
+        </div>
+
+        <div class="docs-block">
+          <h3>Feedback</h3>
+          <p class="docs-note">Rate Nexora from 1 to 5 and tell us what to improve. Feedback is stored in our Firebase database.</p>
+          <form id="feedback-form" class="inquiry-form" aria-labelledby="feedback-title" novalidate>
+            <h4 id="feedback-title">Send feedback</h4>
+            <fieldset class="inquiry-field rating-field" aria-describedby="feedback-rating-error">
+              <legend>Rating <span class="inquiry-optional">(required)</span></legend>
+              <div class="rating-options">
+                <label><input type="radio" name="rating" value="1" required> <span>1 - Poor</span></label>
+                <label><input type="radio" name="rating" value="2"> <span>2 - Fair</span></label>
+                <label><input type="radio" name="rating" value="3"> <span>3 - Good</span></label>
+                <label><input type="radio" name="rating" value="4"> <span>4 - Very good</span></label>
+                <label><input type="radio" name="rating" value="5"> <span>5 - Excellent</span></label>
+              </div>
+              <p class="inquiry-error" id="feedback-rating-error" hidden></p>
+            </fieldset>
+            <div class="inquiry-field">
+              <label for="feedback-message">Message <span class="inquiry-optional">(required)</span></label>
+              <textarea id="feedback-message" name="message" rows="4" maxlength="2000" required aria-describedby="feedback-message-error feedback-message-count"></textarea>
+              <p class="inquiry-count" id="feedback-message-count">0 / 2000</p>
+              <p class="inquiry-error" id="feedback-message-error" hidden></p>
+            </div>
+            <div class="inquiry-actions">
+              <button id="feedback-submit" class="inquiry-submit" type="submit">Send feedback</button>
+              <p id="feedback-status" class="inquiry-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="docs-block">
+          <h3>Contact</h3>
+          <p class="docs-note">Send a message with the form below, or open an issue at <a class="text-link" href="https://github.com/shivang-jindal/nexora/issues" target="_blank" rel="noopener noreferrer">github.com/shivang-jindal/nexora</a>.</p>
+          <form id="inquiry-form" class="inquiry-form" aria-labelledby="inquiry-title" novalidate>
+            <h4 id="inquiry-title">Send an inquiry</h4>
+            <p class="inquiry-sub">Questions or feedback? Send a message and we will reply by email.</p>
+            <div class="inquiry-field">
+              <label for="inquiry-name">Name <span class="inquiry-optional">(optional)</span></label>
+              <input id="inquiry-name" name="name" type="text" autocomplete="name" maxlength="120" aria-describedby="inquiry-name-error">
+              <p class="inquiry-error" id="inquiry-name-error" hidden></p>
+            </div>
+            <div class="inquiry-field">
+              <label for="inquiry-email">Email <span class="inquiry-optional">(required)</span></label>
+              <input id="inquiry-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="inquiry-email-error">
+              <p class="inquiry-error" id="inquiry-email-error" hidden></p>
+            </div>
+            <div class="inquiry-field">
+              <label for="inquiry-message">Message <span class="inquiry-optional">(required)</span></label>
+              <textarea id="inquiry-message" name="message" rows="5" maxlength="4000" required aria-describedby="inquiry-message-error inquiry-message-count"></textarea>
+              <p class="inquiry-count" id="inquiry-message-count">0 / 4000</p>
+              <p class="inquiry-error" id="inquiry-message-error" hidden></p>
+            </div>
+            <div class="inquiry-actions">
+              <button id="inquiry-submit" class="inquiry-submit" type="submit">Send inquiry</button>
+              <p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </form>
+        </div>
       </section>
 
       <section class="site-section" id="status" aria-labelledby="status-title">
         <header class="section-head">
-          <p class="section-index" aria-hidden="true">06</p>
+          <p class="section-index" aria-hidden="true">08</p>
           <div class="section-head-copy">
             <h2 id="status-title">Status</h2>
             <p class="lede">Live links to every deployed product. If a link fails, that service is down - there is no separate status page to trust.</p>
@@ -440,9 +702,39 @@
         </div>
       </section>
 
+      <section class="site-section" id="update-log" aria-labelledby="update-log-title">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">09</p>
+          <div class="section-head-copy">
+            <h2 id="update-log-title">Update log</h2>
+            <p class="lede">Recent changes from the repository history.</p>
+          </div>
+        </header>
+        <ul class="changelog">
+          <li><strong>Brand site first release.</strong> Hero and Google sign-in, product families, platform and security notes, documentation, status links and terms.</li>
+        </ul>
+        <p class="docs-note">The repository history holds a single commit so far, so this is the whole log rather than a selection.</p>
+      </section>
+
+      <section class="site-section" id="about" aria-labelledby="about-title">
+        <header class="section-head">
+          <p class="section-index" aria-hidden="true">10</p>
+          <div class="section-head-copy">
+            <h2 id="about-title">About this product</h2>
+            <p class="lede">The short version: what it does, who it serves and how it is built.</p>
+          </div>
+        </header>
+        <dl class="detail-list">
+          <div><dt>What it is</dt><dd>The Nexora brand site and portal for the product family behind Nex and DigiGuard.</dd></div>
+          <div><dt>Who it is for</dt><dd>Customers, partners and developers looking for the products, sign-in, documentation and status in one place.</dd></div>
+          <div><dt>Stack</dt><dd>Static HTML, CSS and ES modules; Firebase Authentication for Google sign-in; Firebase Hosting.</dd></div>
+          <div><dt>Source</dt><dd><a class="detail-link" href="https://github.com/shivang-jindal/nexora" target="_blank" rel="noopener noreferrer">github.com/shivang-jindal/nexora</a></dd></div>
+        </dl>
+      </section>
+
       <section class="site-section" id="terms" aria-labelledby="terms-title">
         <header class="section-head">
-          <p class="section-index" aria-hidden="true">07</p>
+          <p class="section-index" aria-hidden="true">11</p>
           <div class="section-head-copy">
             <h2 id="terms-title">Terms &amp; privacy</h2>
             <p class="lede">Plain-language terms for this site and the Nexora products. Using the site or signing in means you agree to them.</p>

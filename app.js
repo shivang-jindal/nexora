@@ -8,7 +8,11 @@ import {
   signInWithRedirect,
   signOut,
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import { initNexData } from "./nex-data.js";
 
+// The Firebase web config below is public by design - it ships to every
+// browser. It is not a secret; what protects the project is Firestore
+// security rules plus HTTP-referrer and API restrictions on the key.
 const firebaseConfig = {
   "apiKey": "AIzaSyARiystwHlevMcBQQRtmhn6ABbLz72Dzos",
   "authDomain": "nexhub-github.firebaseapp.com",
@@ -21,6 +25,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
+initNexData(app, auth);
 provider.setCustomParameters({ prompt: "select_account" });
 
 const signInButton = document.querySelector("#google-signin");
@@ -233,13 +238,11 @@ onAuthStateChanged(auth, function (user) {
 // ---- Theme toggle: light default, stored choice ----
 (() => {
   const btn = document.querySelector("#theme-toggle");
-  const sun = btn?.querySelector(".icon-sun");
-  const moon = btn?.querySelector(".icon-moon");
+  // Which icon shows is pure CSS (html[data-theme="dark"] rules), so the
+  // toggle never writes an inline style - the CSP allows no inline styles.
   const sync = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     if (btn) btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    if (sun) sun.style.display = dark ? "none" : "";
-    if (moon) moon.style.display = dark ? "" : "none";
   };
   sync();
   btn?.addEventListener("click", () => {
