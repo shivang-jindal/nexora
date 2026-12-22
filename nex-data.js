@@ -15,6 +15,12 @@ import {
 
 const PROJECT = "nexora";
 
+// Where a form entry can go when the Firestore write fails (the free plan
+// leaves the database read-only). An empty string hides the matching link.
+const PRODUCT = "Nexora";
+const FALLBACK_REPO = "nexora";
+const FALLBACK_EMAIL = "";
+
 // Mirrors the maxlength attributes in index.html. The attributes can be
 // removed in devtools, so the same limits are enforced here before writing.
 const LIMITS = {
@@ -103,7 +109,99 @@ export function initNexData(app, auth) {
     if (code === "resource-exhausted") {
       return "Could not send - too many requests right now. Try again in a minute.";
     }
+    if (code === "deadline-exceeded") {
+      return "No answer from the database - the send was not confirmed";
+    }
     return "Could not send - check your connection and try again";
+  }
+
+  // Firestore keeps retrying a write that never gets acknowledged, so a
+  // form write gets a deadline. The original promise stays observed: a late
+  // result can never surface as an unhandled rejection.
+  const WRITE_TIMEOUT_MS = 12000;
+  function writeWithDeadline(write) {
+    return new Promise(function (resolve, reject) {
+      let settled = false;
+      const timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        const error = new Error("The database did not answer in time.");
+        error.code = "deadline-exceeded";
+        reject(error);
+      }, WRITE_TIMEOUT_MS);
+      write.then(
+        function (value) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(value);
+        },
+        function (error) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          reject(error);
+        },
+      );
+    });
+  }
+
+  // A failed write must still give the visitor a way to reach us. The block
+  // stays hidden until a write fails; it never reports a success.
+  function createFallback(statusLine, options) {
+    const box = document.createElement("div");
+    box.className = "write-fallback";
+    box.hidden = true;
+
+    const title = document.createElement("p");
+    title.className = "write-fallback-title";
+    box.appendChild(title);
+
+    const list = document.createElement("ul");
+    list.className = "write-fallback-links";
+    box.appendChild(list);
+
+    function addLink(text) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = text;
+      item.appendChild(link);
+      list.appendChild(item);
+      return link;
+    }
+
+    const mail = options.email ? addLink("Email it to " + options.email) : null;
+    const issue = options.repo
+      ? addLink("Open a GitHub issue in shivang-jindal/" + options.repo)
+      : null;
+
+    statusLine.insertAdjacentElement("afterend", box);
+
+    return {
+      show: function (subject, body, unconfirmed) {
+        title.textContent = unconfirmed
+          ? "No confirmation from the database. Send it another way:"
+          : "Nothing was sent. Send it another way:";
+        if (mail) {
+          mail.href =
+            "mailto:" + options.email +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+        }
+        if (issue) {
+          issue.href =
+            "https://github.com/shivang-jindal/" + options.repo +
+            "/issues/new?title=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+        }
+        box.hidden = false;
+      },
+      hide: function () {
+        box.hidden = true;
+      },
+    };
   }
 
   // Feedback: a rating from 1 to 5 plus a bounded message, stored under
@@ -119,6 +217,10 @@ export function initNexData(app, auth) {
     const feedbackSubmit = feedbackForm.querySelector("#feedback-submit");
     const feedbackStatus = feedbackForm.querySelector("#feedback-status");
     const feedbackSubmitText = feedbackSubmit.textContent;
+    const feedbackFallback = createFallback(feedbackStatus, {
+      email: FALLBACK_EMAIL,
+      repo: FALLBACK_REPO,
+    });
 
     function selectedRating() {
       const checked = Array.from(ratingInputs).find((input) => input.checked);
@@ -175,6 +277,7 @@ export function initNexData(app, auth) {
       event.preventDefault();
       if (!feedbackGuard.begin()) return;
       setStatus(feedbackStatus, "", "");
+      feedbackFallback.hide();
 
       const ratingOk = validateRating();
       const messageOk = validateFeedbackMessage();
@@ -194,18 +297,25 @@ export function initNexData(app, auth) {
       feedbackSubmit.textContent = "Sending...";
 
       try {
-        await addDoc(collection(db, "projects", PROJECT, "feedback"), {
-          rating: selectedRating(),
-          message: feedbackMessage.value.trim(),
-          project: PROJECT,
-          createdAt: serverTimestamp(),
-        });
+        await writeWithDeadline(
+          addDoc(collection(db, "projects", PROJECT, "feedback"), {
+            rating: selectedRating(),
+            message: feedbackMessage.value.trim(),
+            project: PROJECT,
+            createdAt: serverTimestamp(),
+          }),
+        );
         setStatus(feedbackStatus, "Sent - thanks for the feedback", "success");
         feedbackForm.reset();
         updateFeedbackCount();
       } catch (error) {
         const code = (error && error.code) || "";
         setStatus(feedbackStatus, writeErrorText(code), "error");
+        feedbackFallback.show(
+          "Feedback for " + PRODUCT + " (" + selectedRating() + "/5)",
+          feedbackMessage.value.trim(),
+          code === "deadline-exceeded",
+        );
         console.warn(
           "[" + PROJECT + "] Feedback was not saved:",
           code || (error && error.message) || error,
@@ -232,6 +342,10 @@ export function initNexData(app, auth) {
   const messageError = form.querySelector("#inquiry-message-error");
   const messageCount = form.querySelector("#inquiry-message-count");
   const submitText = submitButton.textContent;
+  const inquiryFallback = createFallback(statusLine, {
+    email: FALLBACK_EMAIL,
+    repo: FALLBACK_REPO,
+  });
 
   function validateEmail() {
     const value = emailField.value.trim();
@@ -299,6 +413,7 @@ export function initNexData(app, auth) {
     event.preventDefault();
     if (!inquiryGuard.begin()) return;
     setStatus(statusLine, "", "");
+    inquiryFallback.hide();
 
     const nameOk = validateName();
     const emailOk = validateEmail();
@@ -333,13 +448,22 @@ export function initNexData(app, auth) {
       const nameValue = nameField.value.trim();
       if (nameValue) entry.name = nameValue;
 
-      await addDoc(collection(db, "projects", PROJECT, "inquiries"), entry);
+      await writeWithDeadline(addDoc(collection(db, "projects", PROJECT, "inquiries"), entry));
       setStatus(statusLine, "Sent", "success");
       form.reset();
       updateCount();
     } catch (error) {
       const code = (error && error.code) || "";
       setStatus(statusLine, writeErrorText(code), "error");
+      const replyTo = emailField.value.trim();
+      const sender = nameField.value.trim();
+      inquiryFallback.show(
+        "Inquiry about " + PRODUCT,
+        messageField.value.trim() +
+          "\n\nReply to: " + replyTo +
+          (sender ? "\nName: " + sender : ""),
+        code === "deadline-exceeded",
+      );
       console.warn(
         "[" + PROJECT + "] Inquiry was not saved:",
         code || (error && error.message) || error,
